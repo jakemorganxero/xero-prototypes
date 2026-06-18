@@ -103,7 +103,7 @@ Add this HTML comment near the top of every prototype, filled in:
 - xero.com runs on Adobe Experience Manager (AEM) — server-rendered HTML
 - These prototypes are vanilla JS widgets, matching how the existing cash flow calculator is built
 - The single HTML file is the spec — devs adapt it to AEM, they don't need a framework handoff
-- GT Walsheim is Xero's licensed production body font; prototypes stand in with **National 2** (body, loaded from the xero.com font CDN) and **National 2 Condensed** (H1/display, inlined as base64) — flag this in the handoff comment
+- GT Walsheim is Xero's licensed production body font; prototypes stand in with **National 2** for everything including H1 (loaded from the xero.com font CDN). National 2 Condensed was retired in Round 3 (Jun 2026) — flag the National 2 / GT Walsheim stand-in in the handoff comment
 
 ## Folder structure
 
@@ -134,11 +134,13 @@ xero-prototypes/
 
 ## Design system state (June 2026 convergence)
 
-All 71 prototypes share one canonical system (full detail in `xero-design-system.md`):
-- **Tokens:** Midnight navy `#000856` (text/headings/buttons), Warm Grey `#F2F1EE` (calc card / download strip), Pine `#186241` (accessible positive — NOT the old `#1AB394`), accent blue `#13B5EA`, `--radius: 6px`.
-- **Fonts:** National 2 (body, from xero.com CDN) + National 2 Condensed (H1/page-title ONLY, inlined as base64). DM Sans / Plus Jakarta are gone.
-- **Background rule:** page/hero band = **white**; only the calculator **card/form** is Warm Grey; result band inside the card flips to **white**. Never make the whole page grey. Table calcs (depreciation, timesheet) = white page + grey form card + white schedule.
-- **Input borders (context-aware):** `#000856` on white, `#CBCAC9` on a warm-grey card; 1px; hover drop-shadow; placeholder `#6E7481`.
+All 71 prototypes share one canonical system (full detail in `xero-design-system.md`). **Round 3 (Jun 17 2026)** updated the calc/generator chrome — values below are current:
+- **Tokens:** Midnight navy `#000856` (text/headings), Warm Grey `#F2F1EE` (calc card / download strip), Pine `#186241` (accessible positive — NOT the old `#1AB394`), **Xui Blue `#1F65D6`** (the single interactive blue: primary CTA button, links, focus rings, radio/checkbox fills — replaced the old cyan `#13B5EA`), `#1A56B8` (Xui Blue hover), `--radius: 6px`.
+- **Fonts:** National 2 everywhere (body + H1), from xero.com CDN. **National 2 Condensed is RETIRED** (Round 3) — `--font-heading` now = `var(--font)` = National 2; dead Condensed `@font-face` base64 may linger in older files (harmless). DM Sans / Plus Jakarta gone.
+- **Background rule:** page/hero band = **white**; only the calculator **card/form** is Warm Grey; result band inside the card flips to **white**. Calculator cards are **flat** (no dropshadow — Round 3). Never make the whole page grey. Table calcs (depreciation, timesheet) = white page + grey form card + white schedule.
+- **Input borders:** **Mid Grey `#CFD1D5` on every background** (white AND warm-grey — the old context-aware split is gone); 1px; hover = dropshadow + `#A6AAB1` stroke; focus = Xui Blue; placeholder `#6E7481`.
+- **Radio / checkbox:** resting stroke Dark Grey `#828995`; selected = **filled Xui Blue `#1F65D6` + white dot/tick**.
+- **Data-viz exception:** the XSBI chart prototypes took the National 2 heading change only — their chart series + accents still use cyan `#13B5EA` (own round pending). `#13B5EA` is banned in calc/gen, valid in data-viz.
 - **Scaffold:** every file is a valid standalone page (DOCTYPE/`<html lang>`/charset/viewport/single `<h1>`) AND embeddable.
 - **Shared components only** — no bespoke prefixes (`xpog`/`xts`/`xtax`/`inv`/`ps`/`exp` were all renamed to `xero-`).
 

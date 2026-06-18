@@ -57,11 +57,13 @@
 
     /* ─── Xero Brand Tokens (canonical) ─── */
     :root {
+  --xero-input-border-hover: #A6AAB1;
+  --xero-radio-border: #828995;
       /* Brand */
       --xero-navy:        #000856;
       --xero-text:        #000856;
-      --xero-blue:        #13B5EA;
-      --xero-blue-dark:   #0D8FBD;
+      --xero-blue:        #1F65D6;
+      --xero-blue-dark:   #1A56B8;
       --xero-green:       #186241;
       --xero-red:         #E05A5A;
 
@@ -71,8 +73,8 @@
       --xero-input-bg:    #FFFFFF;
 
       /* Lines */
-      --xero-input-border:      #000856;
-      --xero-input-border-grey: #CBCAC9;
+      --xero-input-border:      #CFD1D5;
+      --xero-input-border-grey: #CFD1D5;
       --xero-border:            #C2CDD6;
 
       /* Text */
@@ -82,7 +84,7 @@
       /* Geometry + type */
       --radius:        6px;
       --font:          'National2', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-heading:  'National2Condensed', var(--font);
+      --font-heading: var(--font);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -167,7 +169,7 @@
     .xero-hero__card {
       background: var(--xero-panel-bg);
       border-radius: var(--radius);
-      box-shadow: 0 4px 24px rgba(0,8,86,0.08);
+      box-shadow: none;
       padding: 32px;
     }
 
@@ -198,7 +200,7 @@
       margin-bottom: 20px;
     }
 
-    .xero-input-wrap:hover { box-shadow: 0 2px 8px rgba(0,8,86,0.12); }
+    .xero-input-wrap:hover { box-shadow: 0 2px 8px rgba(0,8,86,0.12); border-color: var(--xero-input-border-hover); }
     .xero-input-wrap:focus-within {
       border-color: var(--xero-blue);
     }
@@ -247,14 +249,14 @@
       transition: border-color 0.15s;
     }
 
-    .xero-radio:has(input:checked) { border-color: var(--xero-navy); background: #fff; }
+    .xero-radio:has(input:checked) { border-color: var(--xero-blue); background: #fff; }
 
     .xero-radio input { position: absolute; opacity: 0; width: 0; height: 0; }
 
     .xero-radio__box {
       width: 18px;
       height: 18px;
-      border: 2px solid var(--xero-input-border);
+      border: 2px solid var(--xero-radio-border);
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -263,13 +265,13 @@
       transition: border-color 0.15s;
     }
 
-    .xero-radio:has(input:checked) .xero-radio__box { border-color: var(--xero-blue); }
+    .xero-radio:has(input:checked) .xero-radio__box { border-color: var(--xero-blue); background: var(--xero-blue); }
 
     .xero-radio__dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--xero-blue);
+      background: #fff;
       opacity: 0;
       transition: opacity 0.15s;
     }
@@ -350,7 +352,7 @@
 
     .xero-hero__btn {
       display: inline-block;
-      background: var(--xero-navy);
+      background: var(--xero-blue);
       color: #fff;
       font-family: var(--font);
       font-size: 0.9375rem;
@@ -362,7 +364,7 @@
       transition: background 0.15s;
     }
 
-    .xero-hero__btn:hover { background: #000640; }
+    .xero-hero__btn:hover { background: #1A56B8; }
 
     .xero-hero__link {
       font-size: 0.9375rem;

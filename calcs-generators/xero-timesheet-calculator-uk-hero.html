@@ -59,23 +59,25 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
+  --xero-input-border-hover: #A6AAB1;
+  --xero-radio-border: #828995;
     --xero-navy: #000856;
     --xero-text: #000856;
-    --xero-blue: #13B5EA;
-    --xero-blue-dark: #0D8FBD;
+    --xero-blue: #1F65D6;
+    --xero-blue-dark: #1A56B8;
     --xero-green: #186241;
     --xero-red: #E05A5A;
     --xero-panel-bg: #F2F1EE;
     --xero-bg: #FFFFFF;
     --xero-input-bg: #FFFFFF;
-    --xero-input-border: #000856;
-    --xero-input-border-grey: #CBCAC9;
+    --xero-input-border: #CFD1D5;
+    --xero-input-border-grey: #CFD1D5;
     --xero-border: #C2CDD6;
     --xero-text-muted: #4A6070;
     --xero-placeholder: #6E7481;
     --radius: 6px;
     --font: 'National2', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-heading: 'National2Condensed', var(--font);
+    --font-heading: var(--font);
   }
 
   .xero-timesheet-widget {
@@ -116,7 +118,7 @@
   .xero-ts-card {
     background: var(--xero-panel-bg);
     border-radius: var(--radius);
-    box-shadow: 0 4px 24px rgba(0,8,86,.08);
+    box-shadow: none;
     padding: 28px;
   }
 
@@ -140,7 +142,7 @@
     margin-bottom: 6px;
   }
 
-  /* Input field (canonical) — card is warm-grey so stroke = #CBCAC9 */
+  /* Input field (canonical) — stroke = #CFD1D5 (mid grey, both backgrounds) */
   .xero-input-wrap {
     display: flex;
     align-items: center;
@@ -151,7 +153,7 @@
     transition: border-color 0.15s, box-shadow 0.15s;
   }
   .xero-ts-card .xero-input-wrap { border-color: var(--xero-input-border-grey); }
-  .xero-input-wrap:hover { box-shadow: 0 2px 8px rgba(0,8,86,.12); }
+  .xero-input-wrap:hover { box-shadow: 0 2px 8px rgba(0,8,86,.12); border-color: var(--xero-input-border-hover); }
   .xero-input-wrap:focus-within { border-color: var(--xero-blue); }
 
   .xero-input-wrap__prefix, .xero-input-wrap__suffix {
@@ -251,7 +253,7 @@
   .xero-ts-table-wrap {
     background: var(--xero-bg);
     border-radius: var(--radius);
-    box-shadow: 0 4px 24px rgba(0,8,86,.08);
+    box-shadow: none;
     overflow: hidden;
   }
   .xero-ts-table-header {

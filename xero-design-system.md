@@ -13,10 +13,10 @@ Last updated: 2026-06-10 (codifies the June 5 2026 design updates).
 ```css
 :root {
   /* Brand */
-  --xero-navy:        #000856;  /* Midnight — all text, headings, table headers, primary button */
+  --xero-navy:        #000856;  /* Midnight — text, headings, table headers */
   --xero-text:        #000856;
-  --xero-blue:        #13B5EA;  /* accent / links / focus ring */
-  --xero-blue-dark:   #0D8FBD;  /* hover for blue links/accents ONLY */
+  --xero-blue:        #1F65D6;  /* Xui Blue — THE interactive blue: primary CTA button, links, focus ring, radio/checkbox fill */
+  --xero-blue-dark:   #1A56B8;  /* darker Xui Blue — button & link hover */
   --xero-green:       #186241;  /* Pine — accessible positive (NEVER #1AB394) */
   --xero-red:         #E05A5A;  /* negative values only (gross/net margin, deductions) */
 
@@ -26,9 +26,11 @@ Last updated: 2026-06-10 (codifies the June 5 2026 design updates).
   --xero-input-bg:    #FFFFFF;
 
   /* Lines */
-  --xero-input-border:      #000856;  /* input stroke ON WHITE bg */
-  --xero-input-border-grey: #CBCAC9;  /* input stroke ON WARM-GREY card */
-  --xero-border:            #C2CDD6;  /* dividers + table rules ONLY — never an input stroke */
+  --xero-input-border:       #CFD1D5;  /* Mid Grey — input stroke on BOTH white and warm-grey */
+  --xero-input-border-grey:  #CFD1D5;  /* alias — same value now (both backgrounds = #CFD1D5) */
+  --xero-input-border-hover: #A6AAB1;  /* input stroke on HOVER (paired with the hover dropshadow) */
+  --xero-radio-border:       #828995;  /* Dark Grey — radio/checkbox resting stroke (NOT the input stroke) */
+  --xero-border:             #C2CDD6;  /* dividers + table rules ONLY — never an input stroke */
 
   /* Text */
   --xero-text-muted:  #4A6070;  /* helper / secondary text */
@@ -37,12 +39,22 @@ Last updated: 2026-06-10 (codifies the June 5 2026 design updates).
   /* Geometry + type */
   --radius:        6px;          /* every card, input, band, button, download strip */
   --font:          'National2', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-heading:  'National2Condensed', var(--font);  /* H1 / page title ONLY */
+  --font-heading:  var(--font);  /* National 2 — Condensed RETIRED (Round 3, Jun 2026); H1 is National 2 like everything else */
 }
 ```
 
-Banned values (search-and-destroy): `#1AB394`, `#1B3A4B`, `#213B55`, `#EBF0F4`, `#ECF2F6`,
-raw greys `#f8fafb`/`#f5f8fa`/`#f0f5f8`/`#f7f9fb`/`#F5F7FA`/`#F5F7F9`, `DM Sans`, `Plus Jakarta Sans`, `GT Walsheim` (except the one handoff comment noting it's the production font).
+> **Round 3 update (Jun 17 2026)** — applied to all **calculators + generators**:
+> headings back to **National 2** (National 2 Condensed retired); **Xui Blue `#1F65D6`** is now the single
+> interactive blue (primary CTA button, links, focus rings, radio/checkbox fills) — the old cyan `#13B5EA` is gone;
+> input strokes are **Mid Grey `#CFD1D5`** on every background with a **`#A6AAB1`** hover stroke; radio/checkbox
+> resting stroke is **Dark Grey `#828995`** with a **filled Xui Blue + white dot/check** selected state;
+> calculator cards are **flat** (no dropshadow). **Data-viz exception:** the XSBI chart prototypes took the
+> National 2 heading change only — their chart series + accents still use cyan `#13B5EA` pending a dedicated data-viz round.
+
+Banned values in calculators/generators (search-and-destroy): `#1AB394`, `#13B5EA` (old cyan → use Xui Blue `#1F65D6`),
+`#0D8FBD`, `#1B3A4B`, `#213B55`, `#EBF0F4`, `#ECF2F6`, raw greys `#f8fafb`/`#f5f8fa`/`#f0f5f8`/`#f7f9fb`/`#F5F7FA`/`#F5F7F9`,
+`DM Sans`, `Plus Jakarta Sans`, `National2Condensed` as a heading font, `GT Walsheim` (except the one handoff comment noting it's the production font).
+(`#13B5EA` remains valid **inside the data-viz chart prototypes only**.)
 
 ---
 
@@ -75,13 +87,14 @@ raw greys `#f8fafb`/`#f5f8fa`/`#f0f5f8`/`#f7f9fb`/`#F5F7FA`/`#F5F7F9`, `DM Sans`
 exactly one `<h1>`. Without charset → em-dash mojibake locally; without viewport → mobile ignores all breakpoints.
 
 ### `@font-face` (identical in every file)
-National2 (400/500/700) from `https://www.xero.com/fonts/…woff2`; National2Condensed (700/800) inline base64.
+National2 (400/500/700) from `https://www.xero.com/fonts/…woff2`. (National2Condensed is **retired** as of Round 3 — older files may still carry the dead `@font-face` base64 blocks; harmless, can be stripped.)
 
 ---
 
 ## 3. Typography
-- **Exactly one `<h1>`** per file (page/tool title) → `font-family: var(--font-heading); font-weight: 800;`
-- Everything else (`h2`, card titles, section labels, body, table, results) → `var(--font)`. Never put `--font-heading` on a sub-heading.
+- **National 2 everywhere** (Round 3, Jun 2026). `--font-heading` now resolves to `var(--font)` = National 2 — National 2 Condensed is retired.
+- **Exactly one `<h1>`** per file (page/tool title) → `font-family: var(--font-heading); font-weight: 800;` (renders National 2 bold).
+- Everything else (`h2`, card titles, section labels, body, table, results) → `var(--font)`.
 - All text colour `#000856` unless muted (`--xero-text-muted`) or a semantic value (green/red).
 
 ---
@@ -105,36 +118,38 @@ National2 (400/500/700) from `https://www.xero.com/fonts/…woff2`; National2Con
 
 ### Card (calculator)
 ```css
-.xero-hero__card { background: var(--xero-panel-bg); border-radius: var(--radius); /* 6px */ padding: 32px; box-shadow: 0 4px 24px rgba(0,8,86,.08); }
+.xero-hero__card { background: var(--xero-panel-bg); border-radius: var(--radius); /* 6px */ padding: 32px; box-shadow: none; }
 ```
-Calculator card = **Warm Grey**. Generators use a **white** form area (many inputs — warm grey not required).
+Calculator card = **Warm Grey, FLAT** (no dropshadow — Round 3). Generators use a **white** form area (many inputs — warm grey not required).
 
-### Input field — context-aware border (CRITICAL)
+### Input field — Mid Grey border, both backgrounds (Round 3)
 ```css
 .xero-input-wrap {
   display: flex; align-items: center;
   background: var(--xero-input-bg);
-  border: 1px solid var(--xero-input-border);   /* #000856 on WHITE */
+  border: 1px solid var(--xero-input-border);   /* #CFD1D5 — same on white AND warm-grey */
   border-radius: var(--radius);
 }
-.xero-card--warm .xero-input-wrap,                /* on a warm-grey card … */
-.xero-hero__card .xero-input-wrap { border-color: var(--xero-input-border-grey); } /* … use #CBCAC9 */
-.xero-input-wrap:hover { box-shadow: 0 2px 8px rgba(0,8,86,.12); }   /* drop-shadow on hover */
-.xero-input-wrap:focus-within { border-color: var(--xero-blue); }
+.xero-input-wrap:hover {                          /* hover = dropshadow + darker stroke */
+  box-shadow: 0 2px 8px rgba(0,8,86,.12);
+  border-color: var(--xero-input-border-hover);   /* #A6AAB1 */
+}
+.xero-input-wrap:focus-within { border-color: var(--xero-blue); }   /* Xui Blue focus ring */
 .xero-input { border: none; outline: none; background: transparent; font: inherit; width: 100%; }
 .xero-input::placeholder { color: var(--xero-placeholder); }
 ```
-**Rule:** input stroke is `#000856` on white, `#CBCAC9` on warm-grey. `--xero-border` (#C2CDD6) is **never** an input stroke. Width **1px** (no 1.5px). Adornments: `.xero-input-wrap__prefix` / `__suffix`.
+**Rule:** input stroke is **`#CFD1D5` (Mid Grey) on every background** — the old white-vs-warm-grey split is gone. Hover → `#A6AAB1` + dropshadow. Focus → Xui Blue. `--xero-border` (#C2CDD6) is **never** an input stroke. Width **1px**. Generators use the same values via `.xero-input--plain` / `.xero-select` / `.xero-textarea`. Adornments: `.xero-input-wrap__prefix` / `__suffix`.
 
 ### Button
 ```css
-.xero-btn-primary { background: var(--xero-navy); color:#fff; border:none; border-radius:var(--radius); padding:12px 24px; font-weight:700; cursor:pointer; }
-.xero-btn-primary:hover { background:#000640; }
+.xero-btn-primary { background: var(--xero-blue); color:#fff; border:none; border-radius:var(--radius); padding:12px 24px; font-weight:700; cursor:pointer; }  /* Xui Blue fill (Round 3) */
+.xero-btn-primary:hover { background: var(--xero-blue-dark); }   /* #1A56B8 */
 .xero-btn-secondary { background:none; border:none; color:var(--xero-navy); text-decoration:underline; text-decoration-color:var(--xero-blue); }
 ```
+Primary CTA ("Try Xero for free") = **Xui Blue fill, white text**. Secondary ("Compare plans and pricing") = navy text with Xui Blue underline. (Business-loan/gst/vat/sales-tax variants use `.xero-hero__btn` — same Xui Blue fill.)
 
-### Radio / toggle (ONE implementation)
-Hidden native input + `.xero-radio` row (1px `--xero-border`), `.xero-radio__box` circle (resting `--xero-input-border`), checked state via `:has(input:checked)` → border + `.xero-radio__dot` `--xero-blue`. Inline variant `.xero-radio-group--inline`.
+### Radio / checkbox (ONE implementation)
+Hidden native input + `.xero-radio` row, `.xero-radio__box` circle (resting stroke **`var(--xero-radio-border)` = #828995**). Checked via `:has(input:checked)` → box **filled** `var(--xero-blue)` (Xui Blue) with a **white** `.xero-radio__dot` (`background:#fff`), and the row outline turns Xui Blue. Inline variant `.xero-radio-group--inline`. Native checkboxes use `accent-color: var(--xero-blue)` (Xui Blue fill, white tick).
 
 ### Result band (calculators — the "flip")
 ```css

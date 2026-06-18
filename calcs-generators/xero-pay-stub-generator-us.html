@@ -82,11 +82,13 @@
   </style>
   <style>
     :root {
+  --xero-input-border-hover: #A6AAB1;
+  --xero-radio-border: #828995;
       /* Brand */
       --xero-navy:        #000856;
       --xero-text:        #000856;
-      --xero-blue:        #13B5EA;
-      --xero-blue-dark:   #0D8FBD;
+      --xero-blue:        #1F65D6;
+      --xero-blue-dark:   #1A56B8;
       --xero-green:       #186241;
       --xero-red:         #E05A5A;
 
@@ -96,8 +98,8 @@
       --xero-input-bg:    #FFFFFF;
 
       /* Lines */
-      --xero-input-border:      #000856;
-      --xero-input-border-grey: #CBCAC9;
+      --xero-input-border:      #CFD1D5;
+      --xero-input-border-grey: #CFD1D5;
       --xero-border:            #C2CDD6;
 
       /* Text */
@@ -107,7 +109,7 @@
       /* Geometry + type */
       --radius:        6px;
       --font:          'National2', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-heading:  'National2Condensed', var(--font);
+      --font-heading: var(--font);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -158,11 +160,11 @@
     .xero-select { border: 1px solid var(--xero-input-border); border-radius: var(--radius); padding: 8px 32px 8px 12px; font-family: var(--font); font-size: 0.875rem; color: var(--xero-text); width: 100%; outline: none; background: var(--xero-input-bg); appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234A6070' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; cursor: pointer; }
     .xero-select:focus { border-color: var(--xero-blue); }
     .xero-input--plain:hover, .xero-select:hover, .xero-textarea:hover {
-      box-shadow: 0 2px 8px rgba(0,8,86,0.12);
+      box-shadow: 0 2px 8px rgba(0,8,86,0.12); border-color: var(--xero-input-border-hover);
     }
 
     .xero-input-wrap { display: flex; align-items: stretch; border: 1px solid var(--xero-input-border); border-radius: var(--radius); background: var(--xero-input-bg); transition: border-color 0.15s; }
-    .xero-input-wrap:hover { box-shadow: 0 2px 8px rgba(0,8,86,0.12); }
+    .xero-input-wrap:hover { box-shadow: 0 2px 8px rgba(0,8,86,0.12); border-color: var(--xero-input-border-hover); }
     .xero-input-wrap:focus-within { border-color: var(--xero-blue); }
     .xero-input-prefix { display: flex; align-items: center; padding: 0 6px 0 12px; color: var(--xero-text-muted); font-size: 0.875rem; font-weight: 500; user-select: none; flex-shrink: 0; }
     .xero-input-suffix { display: flex; align-items: center; padding: 0 12px 0 4px; color: var(--xero-text-muted); font-size: 0.875rem; font-weight: 500; user-select: none; flex-shrink: 0; }

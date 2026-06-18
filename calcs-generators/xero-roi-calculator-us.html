@@ -65,11 +65,13 @@
   <style>
     /* ─── Design tokens ─── */
     :root {
+  --xero-input-border-hover: #A6AAB1;
+  --xero-radio-border: #828995;
       /* Brand */
       --xero-navy:       #000856;
       --xero-text:       #000856;
-      --xero-blue:       #13B5EA;
-      --xero-blue-dark:  #0D8FBD;
+      --xero-blue:       #1F65D6;
+      --xero-blue-dark:  #1A56B8;
       --xero-green:      #186241;
       --xero-red:        #E05A5A;
 
@@ -79,8 +81,8 @@
       --xero-input-bg:   #FFFFFF;
 
       /* Lines */
-      --xero-input-border:      #000856;
-      --xero-input-border-grey: #CBCAC9;
+      --xero-input-border:      #CFD1D5;
+      --xero-input-border-grey: #CFD1D5;
       --xero-border:            #C2CDD6;
 
       /* Text */
@@ -89,9 +91,9 @@
 
       /* Geometry + type */
       --radius:     6px;
-      --shadow:     0 4px 24px rgba(0,8,86,0.08);
+      --shadow:     none;
       --font:       'National2', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-heading: 'National2Condensed', var(--font);
+      --font-heading: var(--font);
     }
 
     /* ─── Reset ─── */
@@ -239,7 +241,7 @@
       overflow: hidden;
       transition: border-color 0.15s;
     }
-    .xero-input-wrap:hover { box-shadow: 0 2px 8px rgba(0,8,86,0.12); }
+    .xero-input-wrap:hover { box-shadow: 0 2px 8px rgba(0,8,86,0.12); border-color: var(--xero-input-border-hover); }
     .xero-input-wrap:focus-within { border-color: var(--xero-blue); box-shadow: 0 0 0 3px rgba(19,181,234,0.12); }
     .xero-input-wrap__prefix {
       padding: 10px 8px 10px 14px;
@@ -411,7 +413,7 @@
     .xero-btn-primary {
       display: block;
       width: 100%;
-      background: var(--xero-navy);
+      background: var(--xero-blue);
       color: #fff;
       border: none;
       border-radius: var(--radius);
@@ -424,7 +426,7 @@
       transition: background 0.15s;
       text-decoration: none;
     }
-    .xero-btn-primary:hover { background: #000640; }
+    .xero-btn-primary:hover { background: #1A56B8; }
 
     /* ─── Disclaimer ─── */
     .xero-disclaimer {
@@ -603,7 +605,7 @@
   <header class="xero-roi-topbar">
     <div class="xero-logo">
       <svg class="xero-logo__icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="18" cy="18" r="18" fill="#13B5EA"/>
+        <circle cx="18" cy="18" r="18" fill="#1F65D6"/>
         <path d="M10 13l5.5 5L10 23h3.5l3.75-3.75L21 23h3.5l-5.5-5 5.5-5H21l-3.75 3.75L13.5 13H10z" fill="white"/>
       </svg>
       <span class="xero-logo__wordmark">Xero</span>
@@ -773,7 +775,7 @@
         <div class="xero-roi-pdf__header">
           <div class="xero-roi-pdf__logo">
             <svg class="xero-roi-pdf__logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="16" cy="16" r="16" fill="#13B5EA"/>
+              <circle cx="16" cy="16" r="16" fill="#1F65D6"/>
               <path d="M8.5 11l5 4.5-5 4.5h3l3.25-3.25L17.75 20h3l-5-4.5 5-4.5h-3l-3.25 3.25L11.5 11H8.5z" fill="white"/>
             </svg>
             <span class="xero-roi-pdf__logo-text">Xero ROI Calculator</span>

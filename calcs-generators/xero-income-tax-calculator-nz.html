@@ -61,11 +61,13 @@
   <style>
     /* ─── Xero Brand Tokens ─── */
     :root {
+  --xero-input-border-hover: #A6AAB1;
+  --xero-radio-border: #828995;
       /* Brand */
       --xero-navy:        #000856;
       --xero-text:        #000856;
-      --xero-blue:        #13B5EA;
-      --xero-blue-dark:   #0D8FBD;
+      --xero-blue:        #1F65D6;
+      --xero-blue-dark:   #1A56B8;
       --xero-green:       #186241;
       --xero-red:         #E05A5A;
 
@@ -75,8 +77,8 @@
       --xero-input-bg:    #FFFFFF;
 
       /* Lines */
-      --xero-input-border:      #000856;
-      --xero-input-border-grey: #CBCAC9;
+      --xero-input-border:      #CFD1D5;
+      --xero-input-border-grey: #CFD1D5;
       --xero-border:            #C2CDD6;
 
       /* Text */
@@ -86,7 +88,7 @@
       /* Geometry + type */
       --radius:        6px;
       --font:          'National2', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-heading:  'National2Condensed', var(--font);
+      --font-heading: var(--font);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -178,7 +180,7 @@
       transition: border-color 0.15s;
     }
 
-    .xero-input-wrap:hover { box-shadow: 0 2px 8px rgba(0,8,86,.12); }
+    .xero-input-wrap:hover { box-shadow: 0 2px 8px rgba(0,8,86,.12); border-color: var(--xero-input-border-hover); }
     .xero-input-wrap:focus-within {
       border-color: var(--xero-blue);
       outline: 2px solid rgba(19, 181, 234, 0.2);
@@ -261,7 +263,7 @@
     .xero-radio__box {
       width: 18px;
       height: 18px;
-      border: 2px solid var(--xero-input-border);
+      border: 2px solid var(--xero-radio-border);
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -271,14 +273,14 @@
     }
 
     .xero-radio:has(input:checked) .xero-radio__box {
-      border-color: var(--xero-blue);
+      border-color: var(--xero-blue); background: var(--xero-blue);
     }
 
     .xero-radio__dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--xero-blue);
+      background: #fff;
       opacity: 0;
       transition: opacity 0.15s;
     }
@@ -321,7 +323,7 @@
     }
 
     .xero-btn-primary {
-      background: var(--xero-navy);
+      background: var(--xero-blue);
       color: #fff;
       border: none;
       border-radius: var(--radius);
@@ -334,8 +336,8 @@
       white-space: nowrap;
     }
 
-    .xero-btn-primary:hover  { background: #000640; }
-    .xero-btn-primary:active { background: #000640; }
+    .xero-btn-primary:hover  { background: #1A56B8; }
+    .xero-btn-primary:active { background: #1A56B8; }
     .xero-btn-primary:focus-visible {
       outline: 3px solid var(--xero-blue);
       outline-offset: 2px;
