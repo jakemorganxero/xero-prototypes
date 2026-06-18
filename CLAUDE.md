@@ -148,7 +148,7 @@ All 71 prototypes share one canonical system (full detail in `xero-design-system
 - One canonical download bar `.xero-preview__dl`: **Download as: PDF · Word · Excel · CSV · HTML** (Excel emits real `.xls`).
 - Order in preview column: **doc → CTA → download bar → disclaimer** (CTA sits ABOVE the download bar; download strip is a standalone box).
 - Canonical logo upload `.xero-logo-upload` on every generator (button style + preview box).
-- Locale CTA offer wording: AU/NZ/UK = "Start a 30 day **free trial**"; **US = "Get one month free"** (link on whole phrase). Signup URLs are locale-specific (`/au//nz//uk//us/`).
+- Locale CTA wording (applies to BOTH the `.xero-cta` offer line AND the primary hero button): AU/NZ/UK offer = "Start a 30 day **free trial**" with the **"Try Xero for free"** button; **US = "Get one month free"** everywhere — the US primary button says **"Get one month free"** (NOT "Try Xero for free"), link on the whole phrase. Signup URLs are locale-specific (`/au//nz//uk//us/`).
 
 ## Current prototype library (71 files)
 

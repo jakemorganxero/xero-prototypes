@@ -146,7 +146,7 @@ Calculator card = **Warm Grey, FLAT** (no dropshadow — Round 3). Generators us
 .xero-btn-primary:hover { background: var(--xero-blue-dark); }   /* #1A56B8 */
 .xero-btn-secondary { background:none; border:none; color:var(--xero-navy); text-decoration:underline; text-decoration-color:var(--xero-blue); }
 ```
-Primary CTA ("Try Xero for free") = **Xui Blue fill, white text**. Secondary ("Compare plans and pricing") = navy text with Xui Blue underline. (Business-loan/gst/vat/sales-tax variants use `.xero-hero__btn` — same Xui Blue fill.)
+Primary CTA = **Xui Blue fill, white text** — label is **"Try Xero for free"** in AU/NZ/UK and **"Get one month free"** in US (US never says "Try Xero for free"). Secondary ("Compare plans and pricing") = navy text with Xui Blue underline. (Business-loan/gst/vat/sales-tax variants use `.xero-hero__btn` — same Xui Blue fill.)
 
 ### Radio / checkbox (ONE implementation)
 Hidden native input + `.xero-radio` row, `.xero-radio__box` circle (resting stroke **`var(--xero-radio-border)` = #828995**). Checked via `:has(input:checked)` → box **filled** `var(--xero-blue)` (Xui Blue) with a **white** `.xero-radio__dot` (`background:#fff`), and the row outline turns Xui Blue. Inline variant `.xero-radio-group--inline`. Native checkboxes use `accent-color: var(--xero-blue)` (Xui Blue fill, white tick).
