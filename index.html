@@ -302,6 +302,46 @@
       margin-top: 4px;
     }
 
+    /* Production status (xero.com today) — checked 30 Nov 2026 */
+    .tool-card__prod {
+      border-top: 1px solid var(--panel-bg);
+      padding: 12px 20px 14px;
+      margin-top: auto;
+    }
+    .tool-card { display: flex; flex-direction: column; }
+    .tool-card__prod-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .tool-card__prod-label {
+      font-size: 0.6875rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--text-muted); margin-right: 2px;
+    }
+    .status-pill {
+      display: inline-flex; align-items: center;
+      font-size: 0.6875rem; font-weight: 700; line-height: 1;
+      padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .status-pill--outgrow  { background: #FFF1D6; color: #8A5300; }
+    .status-pill--xero     { background: #E3EDFB; color: #1F4FA6; }
+    .status-pill--download { background: #ECEEF1; color: #4A5568; }
+    .status-pill--codebase { background: #DCF2E6; color: #186241; }
+    .tool-card__live { display: flex; gap: 6px; flex-wrap: wrap; }
+    .live-link {
+      font-size: 0.75rem; font-weight: 600; color: var(--navy);
+      text-decoration: none; border: 1px solid var(--border);
+      padding: 3px 8px; border-radius: 4px; background: #fff;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .live-link:hover { border-color: #1F65D6; color: #1F65D6; }
+    .tool-card__prod-note { font-size: 0.6875rem; color: var(--text-muted); margin-top: 8px; }
+
+    .status-legend {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      margin: -16px 0 32px; font-size: 0.75rem; color: var(--text-muted);
+    }
+    .status-legend__label { font-weight: 600; margin-right: 4px; }
+    .status-legend .status-pill { cursor: pointer; border: 1px solid transparent; }
+    .status-legend .status-pill.active { border-color: currentColor; }
+    .status-legend__note { margin-left: 4px; }
+
     /* Hidden for filter */
     .tool-card.hidden { display: none; }
 
@@ -365,6 +405,16 @@
     <button class="filter-btn" onclick="filter('uk')">UK</button>
   </div>
 
+  <!-- Production status legend / filter -->
+  <div class="status-legend">
+    <span class="status-legend__label">On xero.com today:</span>
+    <span class="status-pill status-pill--outgrow" onclick="filterStatus(this, 'outgrow')">Outgrow</span>
+    <span class="status-pill status-pill--xero" onclick="filterStatus(this, 'xero')">Xero-built</span>
+    <span class="status-pill status-pill--download" onclick="filterStatus(this, 'download')">PDF / Excel download</span>
+    <span class="status-pill status-pill--codebase" onclick="filterStatus(this, 'codebase')">✓ In codebase</span>
+    <span class="status-legend__note">Click a tag to filter · checked 30 Nov 2026</span>
+  </div>
+
   <!-- Calculators -->
   <div class="section" id="section-calculators">
     <div class="section__header">
@@ -374,7 +424,7 @@
     </div>
     <div class="tool-grid">
 
-      <div class="tool-card" data-type="calculator" data-locales="au nz">
+      <div class="tool-card" data-type="calculator" data-locales="au nz" data-status="outgrow codebase">
         <div class="tool-card__head">
           <div class="tool-card__type tool-card__type--calc">Calculator</div>
           <div class="tool-card__name">GST Calculator</div>
@@ -383,9 +433,20 @@
           <a class="locale-link" href="calcs-generators/xero-gst-calculator-au-hero.html" target="_blank"><span class="locale-link__flag">🇦🇺</span> AU</a>
           <a class="locale-link" href="calcs-generators/xero-gst-calculator-nz-hero.html" target="_blank"><span class="locale-link__flag">🇳🇿</span> NZ</a>
         </div>
+        <div class="tool-card__prod">
+          <div class="tool-card__prod-row">
+            <span class="tool-card__prod-label">On xero.com</span>
+            <span class="status-pill status-pill--outgrow">Outgrow</span>
+            <span class="status-pill status-pill--codebase">✓ In codebase</span>
+          </div>
+          <div class="tool-card__live">
+            <a class="live-link" href="https://www.xero.com/au/calculators/gst-calculator/" target="_blank" rel="noopener">🇦🇺 AU <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/nz/calculators/gst-calculator/" target="_blank" rel="noopener">🇳🇿 NZ <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </div>
 
-      <div class="tool-card" data-type="calculator" data-locales="uk">
+      <div class="tool-card" data-type="calculator" data-locales="uk" data-status="outgrow">
         <div class="tool-card__head">
           <div class="tool-card__type tool-card__type--calc">Calculator</div>
           <div class="tool-card__name">VAT Calculator</div>
@@ -393,9 +454,18 @@
         <div class="tool-card__locales">
           <a class="locale-link" href="calcs-generators/xero-vat-calculator-uk-hero.html" target="_blank"><span class="locale-link__flag">🇬🇧</span> UK</a>
         </div>
+        <div class="tool-card__prod">
+          <div class="tool-card__prod-row">
+            <span class="tool-card__prod-label">On xero.com</span>
+            <span class="status-pill status-pill--outgrow">Outgrow</span>
+          </div>
+          <div class="tool-card__live">
+            <a class="live-link" href="https://www.xero.com/uk/calculators/vat-calculator/" target="_blank" rel="noopener">🇬🇧 UK <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </div>
 
-      <div class="tool-card" data-type="calculator" data-locales="us">
+      <div class="tool-card" data-type="calculator" data-locales="us" data-status="outgrow">
         <div class="tool-card__head">
           <div class="tool-card__type tool-card__type--calc">Calculator</div>
           <div class="tool-card__name">Sales Tax Calculator</div>
@@ -406,9 +476,19 @@
         <div class="tool-card__variants">
           <span class="variant-tag">Address-based state detection · Avalara-ready</span>
         </div>
+        <div class="tool-card__prod">
+          <div class="tool-card__prod-row">
+            <span class="tool-card__prod-label">On xero.com</span>
+            <span class="status-pill status-pill--outgrow">Outgrow</span>
+          </div>
+          <div class="tool-card__live">
+            <a class="live-link" href="https://www.xero.com/us/calculators/sales-tax/" target="_blank" rel="noopener">🇺🇸 US <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="tool-card__prod-note">Hub + 46 state pages, each its own Outgrow embed</div>
+        </div>
       </div>
 
-      <div class="tool-card" data-type="calculator" data-locales="au nz uk">
+      <div class="tool-card" data-type="calculator" data-locales="au nz uk" data-status="outgrow">
         <div class="tool-card__head">
           <div class="tool-card__type tool-card__type--calc">Calculator</div>
           <div class="tool-card__name">Income Tax Calculator</div>
@@ -421,9 +501,20 @@
         <div class="tool-card__variants">
           <span class="variant-tag">AU/NZ: Pattern A · UK: Pattern B hero</span>
         </div>
+        <div class="tool-card__prod">
+          <div class="tool-card__prod-row">
+            <span class="tool-card__prod-label">On xero.com</span>
+            <span class="status-pill status-pill--outgrow">Outgrow</span>
+          </div>
+          <div class="tool-card__live">
+            <a class="live-link" href="https://www.xero.com/au/calculators/income-tax-calculator/" target="_blank" rel="noopener">🇦🇺 AU <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/nz/calculators/income-tax-calculator/" target="_blank" rel="noopener">🇳🇿 NZ <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/uk/calculators/income-tax-calculator/" target="_blank" rel="noopener">🇬🇧 UK <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </div>
 
-      <div class="tool-card" data-type="calculator" data-locales="au nz us uk">
+      <div class="tool-card" data-type="calculator" data-locales="au nz us uk" data-status="outgrow">
         <div class="tool-card__head">
           <div class="tool-card__type tool-card__type--calc">Calculator</div>
           <div class="tool-card__name">Markup Calculator</div>
@@ -434,9 +525,21 @@
           <a class="locale-link" href="calcs-generators/xero-markup-calculator-us-hero.html" target="_blank"><span class="locale-link__flag">🇺🇸</span> US</a>
           <a class="locale-link" href="calcs-generators/xero-markup-calculator-uk-hero.html" target="_blank"><span class="locale-link__flag">🇬🇧</span> UK</a>
         </div>
+        <div class="tool-card__prod">
+          <div class="tool-card__prod-row">
+            <span class="tool-card__prod-label">On xero.com</span>
+            <span class="status-pill status-pill--outgrow">Outgrow</span>
+          </div>
+          <div class="tool-card__live">
+            <a class="live-link" href="https://www.xero.com/au/calculators/markup-calculator/" target="_blank" rel="noopener">🇦🇺 AU <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/nz/calculators/markup-calculator/" target="_blank" rel="noopener">🇳🇿 NZ <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/us/calculators/markup-calculator/" target="_blank" rel="noopener">🇺🇸 US <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/uk/calculators/markup-calculator/" target="_blank" rel="noopener">🇬🇧 UK <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </div>
 
-      <div class="tool-card" data-type="calculator" data-locales="au nz us uk">
+      <div class="tool-card" data-type="calculator" data-locales="au nz us uk" data-status="xero">
         <div class="tool-card__head">
           <div class="tool-card__type tool-card__type--calc">Calculator</div>
           <div class="tool-card__name">Net Profit Margin Calculator</div>
@@ -447,9 +550,21 @@
           <a class="locale-link" href="calcs-generators/xero-net-profit-margin-calculator-us-hero.html" target="_blank"><span class="locale-link__flag">🇺🇸</span> US</a>
           <a class="locale-link" href="calcs-generators/xero-net-profit-margin-calculator-uk-hero.html" target="_blank"><span class="locale-link__flag">🇬🇧</span> UK</a>
         </div>
+        <div class="tool-card__prod">
+          <div class="tool-card__prod-row">
+            <span class="tool-card__prod-label">On xero.com</span>
+            <span class="status-pill status-pill--xero">Xero-built</span>
+          </div>
+          <div class="tool-card__live">
+            <a class="live-link" href="https://www.xero.com/au/calculators/net-profit-margin-calculator/" target="_blank" rel="noopener">🇦🇺 AU <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/nz/calculators/net-profit-margin-calculator/" target="_blank" rel="noopener">🇳🇿 NZ <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/us/calculators/net-profit-margin-calculator/" target="_blank" rel="noopener">🇺🇸 US <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/uk/calculators/net-profit-margin-calculator/" target="_blank" rel="noopener">🇬🇧 UK <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </div>
 
-      <div class="tool-card" data-type="calculator" data-locales="au nz us uk">
+      <div class="tool-card" data-type="calculator" data-locales="au nz us uk" data-status="xero">
         <div class="tool-card__head">
           <div class="tool-card__type tool-card__type--calc">Calculator</div>
           <div class="tool-card__name">Gross Margin Calculator</div>
@@ -460,9 +575,21 @@
           <a class="locale-link" href="calcs-generators/xero-gross-margin-calculator-us-hero.html" target="_blank"><span class="locale-link__flag">🇺🇸</span> US</a>
           <a class="locale-link" href="calcs-generators/xero-gross-margin-calculator-uk-hero.html" target="_blank"><span class="locale-link__flag">🇬🇧</span> UK</a>
         </div>
+        <div class="tool-card__prod">
+          <div class="tool-card__prod-row">
+            <span class="tool-card__prod-label">On xero.com</span>
+            <span class="status-pill status-pill--xero">Xero-built</span>
+          </div>
+          <div class="tool-card__live">
+            <a class="live-link" href="https://www.xero.com/au/calculators/margin-calculator/" target="_blank" rel="noopener">🇦🇺 AU <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/nz/calculators/margin-calculator/" target="_blank" rel="noopener">🇳🇿 NZ <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/us/calculators/margin-calculator/" target="_blank" rel="noopener">🇺🇸 US <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/uk/calculators/margin-calculator/" target="_blank" rel="noopener">🇬🇧 UK <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </div>
 
-      <div class="tool-card" data-type="calculator" data-locales="au nz us uk">
+      <div class="tool-card" data-type="calculator" data-locales="au nz us uk" data-status="outgrow">
         <div class="tool-card__head">
           <div class="tool-card__type tool-card__type--calc">Calculator</div>
           <div class="tool-card__name">Business Loan Calculator</div>
@@ -473,9 +600,21 @@
           <a class="locale-link" href="calcs-generators/xero-business-loan-calculator-us-hero.html" target="_blank"><span class="locale-link__flag">🇺🇸</span> US</a>
           <a class="locale-link" href="calcs-generators/xero-business-loan-calculator-uk-hero.html" target="_blank"><span class="locale-link__flag">🇬🇧</span> UK</a>
         </div>
+        <div class="tool-card__prod">
+          <div class="tool-card__prod-row">
+            <span class="tool-card__prod-label">On xero.com</span>
+            <span class="status-pill status-pill--outgrow">Outgrow</span>
+          </div>
+          <div class="tool-card__live">
+            <a class="live-link" href="https://www.xero.com/au/calculators/business-loan-calculator/" target="_blank" rel="noopener">🇦🇺 AU <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/nz/calculators/business-loan-calculator/" target="_blank" rel="noopener">🇳🇿 NZ <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/us/calculators/business-loan-calculator/" target="_blank" rel="noopener">🇺🇸 US <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/uk/calculators/business-loan-calculator/" target="_blank" rel="noopener">🇬🇧 UK <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </div>
 
-      <div class="tool-card" data-type="calculator" data-locales="au nz us uk">
+      <div class="tool-card" data-type="calculator" data-locales="au nz us uk" data-status="outgrow codebase">
         <div class="tool-card__head">
           <div class="tool-card__type tool-card__type--calc">Calculator</div>
           <div class="tool-card__name">Depreciation Calculator</div>
@@ -489,9 +628,22 @@
         <div class="tool-card__variants">
           <span class="variant-tag">Live schedule table · CSV download</span>
         </div>
+        <div class="tool-card__prod">
+          <div class="tool-card__prod-row">
+            <span class="tool-card__prod-label">On xero.com</span>
+            <span class="status-pill status-pill--outgrow">Outgrow</span>
+            <span class="status-pill status-pill--codebase">✓ In codebase</span>
+          </div>
+          <div class="tool-card__live">
+            <a class="live-link" href="https://www.xero.com/au/calculators/depreciation-calculator/" target="_blank" rel="noopener">🇦🇺 AU <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/nz/calculators/depreciation-calculator/" target="_blank" rel="noopener">🇳🇿 NZ <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/us/calculators/depreciation-calculator/" target="_blank" rel="noopener">🇺🇸 US <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/uk/calculators/depreciation-calculator/" target="_blank" rel="noopener">🇬🇧 UK <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </div>
 
-      <div class="tool-card" data-type="calculator" data-locales="au nz us uk">
+      <div class="tool-card" data-type="calculator" data-locales="au nz us uk" data-status="excel">
         <div class="tool-card__head">
           <div class="tool-card__type tool-card__type--calc">Calculator</div>
           <div class="tool-card__name">Timesheet Calculator</div>
@@ -504,6 +656,19 @@
         </div>
         <div class="tool-card__variants">
           <span class="variant-tag">Inline time-entry · OT threshold · CSV download</span>
+        </div>
+        <div class="tool-card__prod">
+          <div class="tool-card__prod-row">
+            <span class="tool-card__prod-label">On xero.com</span>
+            <span class="status-pill status-pill--download">Excel download</span>
+          </div>
+          <div class="tool-card__live">
+            <a class="live-link" href="https://www.xero.com/au/calculators/timesheet-calculator/" target="_blank" rel="noopener">🇦🇺 AU <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/nz/calculators/timesheet-calculator/" target="_blank" rel="noopener">🇳🇿 NZ <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/us/calculators/timesheet-calculator/" target="_blank" rel="noopener">🇺🇸 US <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/uk/calculators/timesheet-calculator/" target="_blank" rel="noopener">🇬🇧 UK <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="tool-card__prod-note">Gated spreadsheet download</div>
         </div>
       </div>
 
@@ -519,7 +684,7 @@
     </div>
     <div class="tool-grid">
 
-      <div class="tool-card" data-type="generator" data-locales="au nz us uk">
+      <div class="tool-card" data-type="generator" data-locales="au nz us uk" data-status="pdf codebase">
         <div class="tool-card__head">
           <div class="tool-card__type tool-card__type--gen">Generator</div>
           <div class="tool-card__name">Invoice Generator</div>
@@ -530,9 +695,22 @@
           <a class="locale-link" href="calcs-generators/xero-invoice-generator-us.html" target="_blank"><span class="locale-link__flag">🇺🇸</span> US</a>
           <a class="locale-link" href="calcs-generators/xero-invoice-generator-uk.html" target="_blank"><span class="locale-link__flag">🇬🇧</span> UK</a>
         </div>
+        <div class="tool-card__prod">
+          <div class="tool-card__prod-row">
+            <span class="tool-card__prod-label">On xero.com</span>
+            <span class="status-pill status-pill--download">PDF download</span>
+            <span class="status-pill status-pill--codebase">✓ In codebase</span>
+          </div>
+          <div class="tool-card__live">
+            <a class="live-link" href="https://www.xero.com/au/templates/invoice-generator/" target="_blank" rel="noopener">🇦🇺 AU <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/nz/templates/invoice-generator/" target="_blank" rel="noopener">🇳🇿 NZ <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/us/templates/invoice-generator/" target="_blank" rel="noopener">🇺🇸 US <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/uk/templates/invoice-generator/" target="_blank" rel="noopener">🇬🇧 UK <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </div>
 
-      <div class="tool-card" data-type="generator" data-locales="au nz us uk">
+      <div class="tool-card" data-type="generator" data-locales="au nz us uk" data-status="pdf">
         <div class="tool-card__head">
           <div class="tool-card__type tool-card__type--gen">Generator</div>
           <div class="tool-card__name">Quote Generator</div>
@@ -543,9 +721,21 @@
           <a class="locale-link" href="calcs-generators/xero-quote-generator-us.html" target="_blank"><span class="locale-link__flag">🇺🇸</span> US</a>
           <a class="locale-link" href="calcs-generators/xero-quote-generator-uk.html" target="_blank"><span class="locale-link__flag">🇬🇧</span> UK</a>
         </div>
+        <div class="tool-card__prod">
+          <div class="tool-card__prod-row">
+            <span class="tool-card__prod-label">On xero.com</span>
+            <span class="status-pill status-pill--download">PDF download</span>
+          </div>
+          <div class="tool-card__live">
+            <a class="live-link" href="https://www.xero.com/au/templates/quote-generator/" target="_blank" rel="noopener">🇦🇺 AU <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/nz/templates/quote-generator/" target="_blank" rel="noopener">🇳🇿 NZ <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/us/templates/quote-generator/" target="_blank" rel="noopener">🇺🇸 US <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/uk/templates/quote-generator/" target="_blank" rel="noopener">🇬🇧 UK <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </div>
 
-      <div class="tool-card" data-type="generator" data-locales="au nz us uk">
+      <div class="tool-card" data-type="generator" data-locales="au nz us uk" data-status="pdf">
         <div class="tool-card__head">
           <div class="tool-card__type tool-card__type--gen">Generator</div>
           <div class="tool-card__name">Receipt Generator</div>
@@ -556,9 +746,21 @@
           <a class="locale-link" href="calcs-generators/xero-receipt-generator-us.html" target="_blank"><span class="locale-link__flag">🇺🇸</span> US</a>
           <a class="locale-link" href="calcs-generators/xero-receipt-generator-uk.html" target="_blank"><span class="locale-link__flag">🇬🇧</span> UK</a>
         </div>
+        <div class="tool-card__prod">
+          <div class="tool-card__prod-row">
+            <span class="tool-card__prod-label">On xero.com</span>
+            <span class="status-pill status-pill--download">PDF download</span>
+          </div>
+          <div class="tool-card__live">
+            <a class="live-link" href="https://www.xero.com/au/templates/receipt-generator/" target="_blank" rel="noopener">🇦🇺 AU <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/nz/templates/receipt-generator/" target="_blank" rel="noopener">🇳🇿 NZ <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/us/templates/receipt-generator/" target="_blank" rel="noopener">🇺🇸 US <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/uk/templates/receipt-generator/" target="_blank" rel="noopener">🇬🇧 UK <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </div>
 
-      <div class="tool-card" data-type="generator" data-locales="au nz us uk">
+      <div class="tool-card" data-type="generator" data-locales="au nz us uk" data-status="pdf">
         <div class="tool-card__head">
           <div class="tool-card__type tool-card__type--gen">Generator</div>
           <div class="tool-card__name">Purchase Order Generator</div>
@@ -569,9 +771,21 @@
           <a class="locale-link" href="calcs-generators/xero-purchase-order-generator-us.html" target="_blank"><span class="locale-link__flag">🇺🇸</span> US</a>
           <a class="locale-link" href="calcs-generators/xero-purchase-order-generator-uk.html" target="_blank"><span class="locale-link__flag">🇬🇧</span> UK</a>
         </div>
+        <div class="tool-card__prod">
+          <div class="tool-card__prod-row">
+            <span class="tool-card__prod-label">On xero.com</span>
+            <span class="status-pill status-pill--download">PDF download</span>
+          </div>
+          <div class="tool-card__live">
+            <a class="live-link" href="https://www.xero.com/au/templates/purchase-order-template/" target="_blank" rel="noopener">🇦🇺 AU <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/nz/templates/purchase-order-template/" target="_blank" rel="noopener">🇳🇿 NZ <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/us/templates/purchase-order-template/" target="_blank" rel="noopener">🇺🇸 US <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/uk/templates/purchase-order-template/" target="_blank" rel="noopener">🇬🇧 UK <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </div>
 
-      <div class="tool-card" data-type="generator" data-locales="au nz us uk">
+      <div class="tool-card" data-type="generator" data-locales="au nz us uk" data-status="pdf">
         <div class="tool-card__head">
           <div class="tool-card__type tool-card__type--gen">Generator</div>
           <div class="tool-card__name">Payslip / Pay Stub Generator</div>
@@ -582,9 +796,21 @@
           <a class="locale-link" href="calcs-generators/xero-pay-stub-generator-us.html" target="_blank"><span class="locale-link__flag">🇺🇸</span> US</a>
           <a class="locale-link" href="calcs-generators/xero-payslip-generator-uk.html" target="_blank"><span class="locale-link__flag">🇬🇧</span> UK</a>
         </div>
+        <div class="tool-card__prod">
+          <div class="tool-card__prod-row">
+            <span class="tool-card__prod-label">On xero.com</span>
+            <span class="status-pill status-pill--download">PDF download</span>
+          </div>
+          <div class="tool-card__live">
+            <a class="live-link" href="https://www.xero.com/au/templates/payslip-generator/" target="_blank" rel="noopener">🇦🇺 AU <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/nz/templates/payslip-generator/" target="_blank" rel="noopener">🇳🇿 NZ <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/us/templates/pay-stub-template/" target="_blank" rel="noopener">🇺🇸 US <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/uk/templates/payslip-generator/" target="_blank" rel="noopener">🇬🇧 UK <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </div>
 
-      <div class="tool-card" data-type="generator" data-locales="au nz us uk">
+      <div class="tool-card" data-type="generator" data-locales="au nz us uk" data-status="pdf">
         <div class="tool-card__head">
           <div class="tool-card__type tool-card__type--gen">Generator</div>
           <div class="tool-card__name">Expense Report Generator</div>
@@ -595,9 +821,21 @@
           <a class="locale-link" href="calcs-generators/xero-expense-report-generator-us.html" target="_blank"><span class="locale-link__flag">🇺🇸</span> US</a>
           <a class="locale-link" href="calcs-generators/xero-expense-report-generator-uk.html" target="_blank"><span class="locale-link__flag">🇬🇧</span> UK</a>
         </div>
+        <div class="tool-card__prod">
+          <div class="tool-card__prod-row">
+            <span class="tool-card__prod-label">On xero.com</span>
+            <span class="status-pill status-pill--download">PDF download</span>
+          </div>
+          <div class="tool-card__live">
+            <a class="live-link" href="https://www.xero.com/au/templates/expense-report-template/" target="_blank" rel="noopener">🇦🇺 AU <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/nz/templates/expense-report-template/" target="_blank" rel="noopener">🇳🇿 NZ <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/us/templates/expense-report-template/" target="_blank" rel="noopener">🇺🇸 US <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/uk/templates/expense-report-template/" target="_blank" rel="noopener">🇬🇧 UK <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </div>
 
-      <div class="tool-card" data-type="generator" data-locales="au nz us uk">
+      <div class="tool-card" data-type="generator" data-locales="au nz us uk" data-status="excel">
         <div class="tool-card__head">
           <div class="tool-card__type tool-card__type--gen">Generator</div>
           <div class="tool-card__name">Timesheet Generator</div>
@@ -607,6 +845,18 @@
           <a class="locale-link" href="calcs-generators/xero-timesheet-generator-nz.html" target="_blank"><span class="locale-link__flag">🇳🇿</span> NZ</a>
           <a class="locale-link" href="calcs-generators/xero-timesheet-generator-us.html" target="_blank"><span class="locale-link__flag">🇺🇸</span> US</a>
           <a class="locale-link" href="calcs-generators/xero-timesheet-generator-uk.html" target="_blank"><span class="locale-link__flag">🇬🇧</span> UK</a>
+        </div>
+        <div class="tool-card__prod">
+          <div class="tool-card__prod-row">
+            <span class="tool-card__prod-label">On xero.com</span>
+            <span class="status-pill status-pill--download">Excel download</span>
+          </div>
+          <div class="tool-card__live">
+            <a class="live-link" href="https://www.xero.com/au/templates/timesheet-template/" target="_blank" rel="noopener">🇦🇺 AU <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/nz/templates/timesheet-template/" target="_blank" rel="noopener">🇳🇿 NZ <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/us/templates/timesheet-template/" target="_blank" rel="noopener">🇺🇸 US <span aria-hidden="true">↗</span></a>
+            <a class="live-link" href="https://www.xero.com/uk/templates/timesheet-template/" target="_blank" rel="noopener">🇬🇧 UK <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </div>
 
@@ -687,6 +937,7 @@
 <script>
   function filter(val) {
     document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.status-legend .status-pill').forEach(p => p.classList.remove('active'));
     event.target.classList.add('active');
 
     document.querySelectorAll('.tool-card').forEach(card => {
@@ -697,6 +948,21 @@
       } else {
         card.classList.toggle('hidden', !card.dataset.locales.includes(val));
       }
+    });
+  }
+  function filterStatus(el, status) {
+    const wasActive = el.classList.contains('active');
+    document.querySelectorAll('.status-legend .status-pill').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    if (wasActive) {
+      document.querySelector('.filter-btn').classList.add('active');
+      document.querySelectorAll('.tool-card').forEach(c => c.classList.remove('hidden'));
+      return;
+    }
+    el.classList.add('active');
+    document.querySelectorAll('.tool-card').forEach(card => {
+      const s = (card.dataset.status || '').replace(/\b(pdf|excel)\b/g, 'download');
+      card.classList.toggle('hidden', !s.split(' ').includes(status));
     });
   }
 </script>
