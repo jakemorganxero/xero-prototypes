@@ -331,6 +331,8 @@
       transition: border-color 0.15s, color 0.15s;
     }
     .live-link:hover { border-color: #1F65D6; color: #1F65D6; }
+    .live-link--codebase { border-color: #186241; background: #DCF2E6; color: #186241; }
+    .live-link--codebase::after { content: " ✓"; font-weight: 700; }
     .tool-card__prod-note { font-size: 0.6875rem; color: var(--text-muted); margin-top: 8px; }
 
     .status-legend {
@@ -437,10 +439,10 @@
           <div class="tool-card__prod-row">
             <span class="tool-card__prod-label">On xero.com</span>
             <span class="status-pill status-pill--outgrow">Outgrow</span>
-            <span class="status-pill status-pill--codebase">✓ In codebase</span>
+            <span class="status-pill status-pill--codebase">✓ In codebase · AU</span>
           </div>
           <div class="tool-card__live">
-            <a class="live-link" href="https://www.xero.com/au/calculators/gst-calculator/" target="_blank" rel="noopener">🇦🇺 AU <span aria-hidden="true">↗</span></a>
+            <a class="live-link live-link--codebase" title="AU version is in the AEM codebase" href="https://www.xero.com/au/calculators/gst-calculator/" target="_blank" rel="noopener">🇦🇺 AU <span aria-hidden="true">↗</span></a>
             <a class="live-link" href="https://www.xero.com/nz/calculators/gst-calculator/" target="_blank" rel="noopener">🇳🇿 NZ <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -632,12 +634,12 @@
           <div class="tool-card__prod-row">
             <span class="tool-card__prod-label">On xero.com</span>
             <span class="status-pill status-pill--outgrow">Outgrow</span>
-            <span class="status-pill status-pill--codebase">✓ In codebase</span>
+            <span class="status-pill status-pill--codebase">✓ In codebase · US</span>
           </div>
           <div class="tool-card__live">
             <a class="live-link" href="https://www.xero.com/au/calculators/depreciation-calculator/" target="_blank" rel="noopener">🇦🇺 AU <span aria-hidden="true">↗</span></a>
             <a class="live-link" href="https://www.xero.com/nz/calculators/depreciation-calculator/" target="_blank" rel="noopener">🇳🇿 NZ <span aria-hidden="true">↗</span></a>
-            <a class="live-link" href="https://www.xero.com/us/calculators/depreciation-calculator/" target="_blank" rel="noopener">🇺🇸 US <span aria-hidden="true">↗</span></a>
+            <a class="live-link live-link--codebase" title="US version is in the AEM codebase" href="https://www.xero.com/us/calculators/depreciation-calculator/" target="_blank" rel="noopener">🇺🇸 US <span aria-hidden="true">↗</span></a>
             <a class="live-link" href="https://www.xero.com/uk/calculators/depreciation-calculator/" target="_blank" rel="noopener">🇬🇧 UK <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -699,12 +701,12 @@
           <div class="tool-card__prod-row">
             <span class="tool-card__prod-label">On xero.com</span>
             <span class="status-pill status-pill--download">PDF download</span>
-            <span class="status-pill status-pill--codebase">✓ In codebase</span>
+            <span class="status-pill status-pill--codebase">✓ In codebase · US</span>
           </div>
           <div class="tool-card__live">
             <a class="live-link" href="https://www.xero.com/au/templates/invoice-generator/" target="_blank" rel="noopener">🇦🇺 AU <span aria-hidden="true">↗</span></a>
             <a class="live-link" href="https://www.xero.com/nz/templates/invoice-generator/" target="_blank" rel="noopener">🇳🇿 NZ <span aria-hidden="true">↗</span></a>
-            <a class="live-link" href="https://www.xero.com/us/templates/invoice-generator/" target="_blank" rel="noopener">🇺🇸 US <span aria-hidden="true">↗</span></a>
+            <a class="live-link live-link--codebase" title="US version is in the AEM codebase" href="https://www.xero.com/us/templates/invoice-generator/" target="_blank" rel="noopener">🇺🇸 US <span aria-hidden="true">↗</span></a>
             <a class="live-link" href="https://www.xero.com/uk/templates/invoice-generator/" target="_blank" rel="noopener">🇬🇧 UK <span aria-hidden="true">↗</span></a>
           </div>
         </div>
